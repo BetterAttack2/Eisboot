@@ -1,0 +1,67 @@
+name: Eisboot
+version: '1.0.0'
+main: de.eisboot.iceboat.Eisboot
+api-version: '1.21'
+author: CottiCore
+description: Professional IceBoat Racing Plugin with tracks, checkpoints, ghosts and leaderboards
+
+commands:
+  race:
+    description: Hauptbefehl für das IceBoat Racing System
+    usage: /race <create|join|leave|start|editor|leaderboard|ghost|spectate|save>
+    aliases: [iceboat, racing]
+
+permissions:
+  eisboot.admin:
+    description: Vollzugriff auf alle Plugin-Funktionen
+    default: op
+    children:
+      eisboot.create: true
+      eisboot.editor: true
+      eisboot.start: true
+      eisboot.save: true
+      eisboot.delete: true
+  
+  eisboot.create:
+    description: Erlaubt das Erstellen von Strecken
+    default: op
+  
+  eisboot.editor:
+    description: Erlaubt das Bearbeiten von Strecken
+    default: op
+  
+  eisboot.start:
+    description: Erlaubt das Starten von Rennen
+    default: op
+  
+  eisboot.save:
+    description: Erlaubt das Speichern von Strecken
+    default: op
+  
+  eisboot.delete:
+    description: Erlaubt das Löschen von Strecken
+    default: op
+  
+  eisboot.join:
+    description: Erlaubt das Beitreten zu Rennen
+    default: true
+  
+  eisboot.leave:
+    description: Erlaubt das Verlassen von Rennen
+    default: true
+  
+  eisboot.spectate:
+    description: Erlaubt das Zuschauen bei Rennen
+    default: true
+  
+  eisboot.leaderboard:
+    description: Erlaubt das Anzeigen von Leaderboards
+    default: true
+  
+  eisboot.ghost:
+    description: Erlaubt das Anzeigen von Ghost-Racern
+    default: true
+  
+  eisboot.invite.bypass:
+    description: Blockiert automatische Einladungen beim Nähern
+    default: false

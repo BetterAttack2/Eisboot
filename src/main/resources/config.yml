@@ -1,0 +1,224 @@
+# ========================================================
+# EISBOOT - IceBoat Racing Plugin Configuration
+# ========================================================
+
+plugin:
+  debug: false
+  auto-save-interval: 300 # Sekunden
+
+# ========================================================
+# BOOT-EINSTELLUNGEN
+# ========================================================
+boat:
+  base-speed: 1.0
+  max-speed: 2.5
+  min-speed: 0.3
+  acceleration: 0.05
+  deceleration: 0.03
+  
+  # Dynamische Bedingungen
+  dynamic-conditions:
+    enabled: true
+    modes:
+      normal:
+        speed-multiplier: 1.0
+        friction: 0.95
+      slippery:
+        speed-multiplier: 1.3
+        friction: 0.98
+      sticky:
+        speed-multiplier: 0.7
+        friction: 0.85
+
+# ========================================================
+# DRAFTING / WINDSCHATTEN
+# ========================================================
+drafting:
+  enabled: true
+  detection-distance: 5.0
+  detection-angle: 45.0
+  speed-boost: 0.15
+  duration-ticks: 20
+
+# ========================================================
+# BOOST-PADS
+# ========================================================
+boost:
+  enabled: true
+  blocks:
+    - PACKED_ICE
+    - BLUE_ICE
+  strength: 1.5
+  duration-ticks: 40
+  particle-effect: true
+
+# ========================================================
+# START-SYSTEM
+# ========================================================
+start:
+  countdown-seconds: 5
+  min-players: 1
+  max-players: 16
+  warmup-time: 10
+  false-start-penalty: 2.0 # Sekunden Verzögerung
+
+# ========================================================
+# KOLLISION
+# ========================================================
+collision:
+  boat-collision: false # Boote können durcheinander fahren
+  player-push: false
+
+# ========================================================
+# LEADERBOARD
+# ========================================================
+leaderboard:
+  enabled: true
+  max-entries: 10
+  display-format: "&e{rank}. &b{player} &7- &a{time}"
+  save-ghosts: true
+
+# ========================================================
+# GHOST-RACER
+# ========================================================
+ghost:
+  enabled: true
+  record-best-lap: true
+  show-by-default: false
+  particle-type: SNOWFLAKE
+  particle-interval: 5 # Ticks
+  max-ghosts-per-track: 3
+
+# ========================================================
+# OVERLAY (ActionBar)
+# ========================================================
+overlay:
+  enabled: true
+  update-interval: 10 # Ticks
+  format: "&6Platz {position} &8| &eRunde {lap}/{maxLaps} &8| &b{time} &8| &7Abstand: {distance}m"
+
+# ========================================================
+# PERFORMANCE
+# ========================================================
+performance:
+  tick-rate: 1 # Wie oft pro Sekunde Updates berechnet werden
+  max-tracks: 50
+  max-checkpoints-per-track: 100
+
+# ========================================================
+# SOUND-EFFEKTE
+# ========================================================
+sound:
+  enabled: true
+  countdown: BLOCK_NOTE_BLOCK_HAT
+  race-start: ENTITY_FIREWORK_ROCKET_LAUNCH
+  checkpoint: BLOCK_NOTE_BLOCK_PLING
+  lap-complete: ENTITY_PLAYER_LEVELUP
+  race-finish: UI_TOAST_CHALLENGE_COMPLETE
+  boost-pad: ENTITY_ENDER_DRAGON_FLAP
+
+# ========================================================
+# AUTO-EINLADUNGS-SYSTEM (Nähe)
+# ========================================================
+invite:
+  enabled: true
+  radius: 30 # Blöcke
+  gui-enabled: true
+  chat-enabled: true
+  title-enabled: true
+  particles-enabled: true
+  cooldown-seconds: 30
+  
+  # Partikel-Einstellungen
+  particle-type: SNOWFLAKE
+  particle-count: 10
+  particle-interval: 20 # Ticks
+
+# ========================================================
+# CHECKPOINT-SYSTEM
+# ========================================================
+checkpoints:
+  detection-radius: 3.0
+  require-order: true
+  show-particles: true
+  particle-type: END_ROD
+
+# ========================================================
+# NACHRICHTEN (Deutsch)
+# ========================================================
+messages:
+  prefix: "&8[&bEisboot&8] &7"
+  
+  # Allgemein
+  no-permission: "{prefix}&cDu hast keine Berechtigung dafür!"
+  player-only: "{prefix}&cDieser Befehl kann nur von Spielern ausgeführt werden!"
+  unknown-command: "{prefix}&cUnbekannter Befehl! Nutze &e/race help"
+  
+  # Strecken
+  track-created: "{prefix}&aStrecke &e{track} &awurde erstellt!"
+  track-not-found: "{prefix}&cStrecke &e{track} &cwurde nicht gefunden!"
+  track-already-exists: "{prefix}&cStrecke &e{track} &cexistiert bereits!"
+  track-saved: "{prefix}&aStrecke &e{track} &awurde gespeichert!"
+  track-deleted: "{prefix}&aStrecke &e{track} &awurde gelöscht!"
+  
+  # Rennen
+  race-joined: "{prefix}&aDu bist dem Rennen &e{track} &abeigetreten!"
+  race-left: "{prefix}&eDu hast das Rennen verlassen."
+  race-started: "{prefix}&aRennen gestartet! Viel Erfolg!"
+  race-finished: "{prefix}&6Du hast das Rennen beendet! Zeit: &e{time}"
+  race-position: "{prefix}&aDu bist auf Platz &e{position}&a!"
+  
+  # Countdown
+  countdown: "&e&lRennen startet in &c&l{seconds}"
+  countdown-go: "&a&lLOS!"
+  
+  # Checkpoints
+  checkpoint-passed: "{prefix}&aCheckpoint &e{number} &apassiert!"
+  lap-completed: "{prefix}&6Runde &e{lap}/{maxLaps} &6abgeschlossen!"
+  wrong-checkpoint: "{prefix}&cDu musst erst Checkpoint &e{number} &cpassieren!"
+  
+  # Einladungen
+  invite-title: "&b&lRENNEN VERFÜGBAR"
+  invite-subtitle: "&e{track}"
+  invite-chat: "{prefix}&aRennen &e{track} &ain der Nähe! &7[&aJetzt teilnehmen&7]"
+  invite-actionbar: "&7>>> &eKlicke auf die Nachricht oder öffne das Menü &7<<<"
+  
+  # Leaderboard
+  leaderboard-header: "&8&m          &r &b&lLeaderboard: &e{track} &8&m          "
+  leaderboard-entry: "&e{rank}. &b{player} &7- &a{time}"
+  leaderboard-empty: "{prefix}&cNoch keine Einträge für diese Strecke!"
+  leaderboard-new-record: "{prefix}&6&lNEUER REKORD! &e{time}"
+  
+  # Editor
+  editor-enabled: "{prefix}&aEditor-Modus für &e{track} &aaktiviert!"
+  editor-disabled: "{prefix}&eEditor-Modus deaktiviert."
+  editor-checkpoint-added: "{prefix}&aCheckpoint &e{number} &ahinzugefügt!"
+  editor-checkpoint-removed: "{prefix}&eCheckpoint &e{number} &eentfernt."
+  editor-startline-set: "{prefix}&aStartlinie gesetzt!"
+  editor-finishline-set: "{prefix}&aZiellinie gesetzt!"
+  
+  # Ghost
+  ghost-enabled: "{prefix}&aGhost-Racer für &e{track} &aaktiviert!"
+  ghost-disabled: "{prefix}&eGhost-Racer deaktiviert."
+  ghost-not-available: "{prefix}&cKein Ghost für diese Strecke verfügbar!"
+  
+  # Fehler
+  already-in-race: "{prefix}&cDu bist bereits in einem Rennen!"
+  not-in-race: "{prefix}&cDu bist in keinem Rennen!"
+  race-full: "{prefix}&cDas Rennen ist voll!"
+  race-already-started: "{prefix}&cDas Rennen hat bereits begonnen!"
+  must-be-in-boat: "{prefix}&cDu musst in einem Boot sitzen!"
+  
+  # GUI
+  gui-invite-title: "&b&lRennen beitreten?"
+  gui-join-name: "&a&lBeitreten"
+  gui-join-lore:
+    - "&7Klicke, um dem Rennen"
+    - "&7&e{track} &7beizutreten!"
+  gui-later-name: "&e&lSpäter"
+  gui-later-lore:
+    - "&7Erinnere mich später"
+  gui-never-name: "&c&lNicht mehr anzeigen"
+  gui-never-lore:
+    - "&7Blockiere Einladungen"
+    - "&7für diese Session"
